@@ -4,94 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101915">
-  <meta name="description" content="Official Ride Boss Android customer APK downloads and version archive.">
-  <title>Ride Boss — Customer Downloads</title>
+  <meta name="description" content="Ride Boss customer APK updates are shared through the official Telegram channel.">
+  <title>Ride Boss — Official Telegram Updates</title>
   <style>
-    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px;background:radial-gradient(ellipse at 50% 0%,#20372b 0%,#101915 48%,#0b100d 100%);color:#f3f7f4}
-    main{width:min(100%,760px)}
-    .card{border:1px solid #31483a;background:rgba(17,29,22,.96);border-radius:24px;padding:clamp(26px,5vw,46px);box-shadow:0 24px 80px #0006}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#20372b 0%,#101915 48%,#0b100d 100%);color:#f3f7f4;font:16px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(100%,680px);padding:clamp(26px,5vw,44px);border:1px solid #31483a;background:rgba(17,29,22,.96);border-radius:24px;box-shadow:0 24px 80px #0006}
     .brand{display:inline-flex;align-items:center;gap:10px;color:#b7d8c0;font-size:13px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
     .mark{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#d9f0df;color:#183523;font-size:19px;letter-spacing:-.05em}
-    h1{font-size:clamp(30px,6vw,46px);line-height:1.08;letter-spacing:-.045em;margin:27px 0 12px}
-    h2{font-size:19px;margin:32px 0 12px}
+    h1{font-size:clamp(30px,6vw,44px);line-height:1.08;letter-spacing:-.045em;margin:28px 0 14px}
     p{color:#b8c8bd;line-height:1.7;margin:0}
     .status{display:flex;gap:12px;align-items:flex-start;margin-top:28px;padding:18px;border:1px solid #3b5142;border-radius:15px;background:#18251d}
-    .dot{width:9px;height:9px;flex:none;margin-top:7px;border-radius:50%;background:#e5bd68;box-shadow:0 0 0 4px #e5bd681c}
+    .dot{width:9px;height:9px;flex:none;margin-top:7px;border-radius:50%;background:#71d69a;box-shadow:0 0 0 4px #71d69a1c}
     .status strong{display:block;color:#edf5ef;margin-bottom:5px}
-    .status.ready .dot{background:#71d69a;box-shadow:0 0 0 4px #71d69a1c}
-    .download{display:inline-block;margin:20px 0 0;padding:14px 22px;border-radius:999px;background:#d9f0df;color:#102016;text-decoration:none;font-weight:800}
-    .download[hidden]{display:none}
-    #archive{list-style:none;padding:0;margin:0}
-    #archive li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #293b30}
-    #archive a{color:#bceac8;font-weight:650}
-    .hash{display:block;max-width:100%;overflow-wrap:anywhere;color:#81978a;font-size:12px;margin-top:5px}
+    .open{display:inline-block;margin:22px 0 0;padding:14px 22px;border-radius:999px;background:#d9f0df;color:#102016;text-decoration:none;font-weight:800}
     .foot{margin-top:30px;padding-top:20px;border-top:1px solid #293b30;color:#82958a;font-size:13px;line-height:1.6}
   </style>
 </head>
 <body>
   <main>
-    <section class="card">
-      <div class="brand"><span class="mark">RB</span> Ride Boss</div>
-      <h1>Official customer APK downloads</h1>
-      <p>Download Ride Boss for Android. Published releases are versioned and listed with SHA-256 checksums so you can verify the exact APK file.</p>
-      <div id="status" class="status" role="status" aria-live="polite">
-        <span class="dot" aria-hidden="true"></span>
-        <div><strong id="status-title">Release archive is being prepared</strong><p id="status-copy">No APK has been published to this site yet. The existing customer download link remains unchanged until a release is uploaded and independently verified.</p></div>
+    <div class="brand"><span class="mark">RB</span> Ride Boss</div>
+    <h1>Official customer APK updates</h1>
+    <p>Ride Boss customer APKs and release notes are shared directly through our official Telegram channel.</p>
+    <div class="status" role="status">
+      <span class="dot" aria-hidden="true"></span>
+      <div>
+        <strong>Telegram is the official update destination</strong>
+        <p>This legacy page does not host APK files. Open the official channel to find the latest signed Ride Boss APK and release announcement.</p>
       </div>
-      <a id="latest-download" class="download" href="/downloads/latest.apk" hidden>Download latest Ride Boss APK</a>
-      <section id="archive-section" hidden>
-        <h2>Available versions</h2>
-        <ul id="archive"></ul>
-      </section>
-      <div class="foot">Install only APKs distributed through the verified Ride Boss customer release process. Check the published SHA-256 checksum when verifying a downloaded file.</div>
-    </section>
+    </div>
+    <a class="open" href="https://t.me/RideBossOfficial" target="_blank" rel="noopener noreferrer">Open Ride Boss on Telegram</a>
+    <div class="foot">Install only APKs posted through the official Ride Boss channel. Check the SHA-256 checksum included with each verified release announcement.</div>
   </main>
-  <script>
-    (async function(){
-      const status=document.getElementById('status');
-      const title=document.getElementById('status-title');
-      const copy=document.getElementById('status-copy');
-      try{
-        const response=await fetch('/downloads/manifest.json',{cache:'no-store'});
-        if(!response.ok)throw new Error('Release manifest is not available yet.');
-        const data=await response.json();
-        const releases=Array.isArray(data.releases)?data.releases:[];
-        if(!releases.length)throw new Error('No customer APK has been published yet.');
-        releases.sort((a,b)=>Number(b.versionCode)-Number(a.versionCode));
-        const latest=releases[0];
-        if(!latest.fileName||!/^RideBoss-[A-Za-z0-9._-]+\.apk$/.test(latest.fileName)||!/^[a-f0-9]{64}$/i.test(latest.sha256||''))throw new Error('Release metadata did not pass validation.');
-        status.classList.add('ready');
-        title.textContent='Latest verified release: '+latest.versionName;
-        copy.textContent='Version code '+latest.versionCode+' · SHA-256 '+latest.sha256;
-        const link=document.getElementById('latest-download');
-        link.hidden=false;
-        link.href='/downloads/latest.apk';
-        const list=document.getElementById('archive');
-        for(const release of releases){
-          if(!release.fileName||!/^[a-f0-9]{64}$/i.test(release.sha256||''))continue;
-          const item=document.createElement('li');
-          const details=document.createElement('div');
-          const anchor=document.createElement('a');
-          anchor.href='/downloads/'+encodeURIComponent(release.fileName);
-          anchor.textContent='Ride Boss '+release.versionName;
-          const hash=document.createElement('span');
-          hash.className='hash';
-          hash.textContent='SHA-256: '+release.sha256;
-          details.append(anchor,hash);
-          const version=document.createElement('span');
-          version.className='hash';
-          version.textContent='Version code '+release.versionCode;
-          item.append(details,version);
-          list.append(item);
-        }
-        if(list.children.length)document.getElementById('archive-section').hidden=false;
-      }catch(error){
-        title.textContent='Release archive is being prepared';
-        copy.textContent='No verified APK is available here yet. The existing customer download link remains unchanged until the first release completes publication checks.';
-      }
-    })();
-  </script>
 </body>
 </html>
